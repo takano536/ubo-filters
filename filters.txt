@@ -1,0 +1,29 @@
+! Title: ubo-filters
+! Description: Google 検索の AI 概要と、関連する質問の AI 回答を隠す
+! Version: 1.0.0
+! Expires: 1 days
+! Homepage: https://github.com/takano536/ubo-filters
+
+! ------------------------------------------------------------
+! 1. AI 概要: 取得自体を止める（DOM 非依存・これが本体）
+!    関連する質問の通常の回答まで出なくなる場合はこの行を外す
+! ------------------------------------------------------------
+||www.google.com/async/folsrch$xhr,domain=www.google.com
+
+! ------------------------------------------------------------
+! 2. AI 概要: 取り残される枠・余白（機能名の属性で狙う）
+! ------------------------------------------------------------
+www.google.com##div[data-async-type="folsrch"]
+www.google.com##div[style^="margin-bottom:"] > div[style^="font-family:Google Sans,"][style*="position:relative"]:has(div[data-async-type="folsrch"])
+
+! ------------------------------------------------------------
+! 3. AI 概要: 保険（日本語ラベル依存 / 1・2 で消えないときだけ効く）
+! ------------------------------------------------------------
+www.google.com#?#div:has-text(/AI による概要/):not(:has(div:has-text(/AI による概要/))):upward(div[data-hveid])
+
+! ------------------------------------------------------------
+! 4. 関連する質問: AI 回答が付く項目
+!    jsname は Google 内部の難読ID。改版で壊れたらこのブロックだけ直す
+! ------------------------------------------------------------
+www.google.com##[jsname="YrZdPb"][data-evn]
+www.google.com##.cUnQKe:has([jsname="YrZdPb"][data-evn]):not(:has([jsname="YrZdPb"]:not([data-evn])))
