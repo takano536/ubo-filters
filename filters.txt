@@ -1,6 +1,6 @@
 ! Title: ubo-filters
 ! Description: Google 検索の AI 概要と、関連する質問の AI 回答を隠す
-! Version: 1.1.0
+! Version: 1.2.0
 ! Expires: 1 days
 ! Homepage: https://github.com/takano536/ubo-filters
 
@@ -24,6 +24,8 @@ www.google.com#?#div:has-text(/AI による概要/):not(:has(div:has-text(/AI �
 ! ------------------------------------------------------------
 ! 4. 関連する質問: AI 回答が付いた項目だけ隠す
 !    回答に出る日本語ラベルで判定する（Google 内部の難読IDは使わない）
-!    ラベルが変わったら、この行の /AI による概要/ だけ直す
+!    ラベルが変わったら、/AI による概要/ を直す
 ! ------------------------------------------------------------
 www.google.com#?#.related-question-pair:has-text(/AI による概要/)
+! 箱の中が全部 AI 回答なら、見出しごと消す
+www.google.com#?#div[data-initq]:not(:has(div[data-initq])):has(.related-question-pair):has-text(/関連する質問/):not(:has(.related-question-pair:not(:has-text(/AI による概要/))))
