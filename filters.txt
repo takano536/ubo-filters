@@ -1,6 +1,6 @@
 ! Title: ubo-filters
 ! Description: Google 検索の AI 概要と、関連する質問の AI 回答を隠す
-! Version: 1.4.0
+! Version: 1.5.0
 ! Expires: 1 days
 ! Homepage: https://github.com/takano536/ubo-filters
 
@@ -11,19 +11,15 @@
 ||www.google.com/async/folsrch$xhr,domain=www.google.com
 
 ! ------------------------------------------------------------
-! 2. AI 概要: 取り残される枠・余白（機能名の属性で狙う）
+! 2. AI 概要: DOM（機能名の属性で狙う）
+!    ラベル判定は使わない（data-hveid が検索結果全体を包むことがある）
 ! ------------------------------------------------------------
+www.google.com##[data-attnms]
 www.google.com##div[data-async-type="folsrch"]
 www.google.com##div[style^="margin-bottom:"] > div[style^="font-family:Google Sans,"][style*="position:relative"]:has(div[data-async-type="folsrch"])
 
 ! ------------------------------------------------------------
-! 3. AI 概要: 保険（日本語ラベル依存 / 1・2 で消えないときだけ効く）
-!    AI 概要の印（data-attnms）がある枠に限定し、通常の検索結果を巻き込まない
-! ------------------------------------------------------------
-www.google.com#?#div:has-text(/AI による概要/):not(:has(div:has-text(/AI による概要/))):upward(div[data-hveid]:has([data-attnms]))
-
-! ------------------------------------------------------------
-! 4. 関連する質問: AI 回答が付いた項目だけ隠す
+! 3. 関連する質問: AI 回答が付いた項目だけ隠す
 !    回答に出る日本語ラベルで判定する（Google 内部の難読IDは使わない）
 !    ラベルが変わったら、/AI による概要/ を直す
 ! ------------------------------------------------------------
